@@ -373,6 +373,13 @@ def do_inspect(spec_path):
           f"~{rep['totals']['verts_est']} sommets, {len(rep['parts'])} groupes de pièces.")
 
 
+def do_export_glb(archetype, out_path):
+    """Exporte un archétype de dragon sculpté, riggé et animé en .glb temps réel."""
+    from bx import dragon_sculpt
+    info = dragon_sculpt.export_dragon_glb(archetype, out_path)
+    print(json.dumps(info, indent=2))
+
+
 # commande -> (fonction, nb d'arguments positionnels après <spec>, passe fast ?)
 COMMANDS = {
     'forge': (forge, 0, True),
@@ -385,6 +392,7 @@ COMMANDS = {
     'silh': (do_silh, 0, False),
     'compare': (do_compare, 1, True),
     'bake': (do_bake, 0, True),
+    'export-glb': (do_export_glb, 1, False),
 }
 
 if __name__ == '__main__':

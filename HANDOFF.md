@@ -7,6 +7,25 @@ part ~4 s, silh ~15 s) — wheel bpy pip impossible (ARM64/Py3.14) ; conteneur
 Linux = `bootstrap.sh` puis `python3 pipeline/run.py` comme avant. Python local (hors
 bpy) : numpy+PIL dispo, ImageMagick dispo.
 
+## BOUCLE 33 (2026-12-20) — SCULPTEUR RIGGÉ & EXPORT GLB TEMPS RÉEL (3 ARCHÉTYPES) — LIVRÉE
+
+Refonte pour le jeu aval (`dragon-overlay`, passé en rendu 3D temps réel Three.js) :
+- **`pipeline/bx/dragon_sculpt.py`** : sculpteur procédural anatomique complet (crâne avec
+  décrochement frontal, orbites creusées, yeux lumineux sous arcades sourcilières, mâchoire
+  inférieure articulée, cornes balayées vers l'arrière, cou en S + plaques ventrales,
+  pattes digitigrades avec coussinets et griffes, ailes articulées 4 phalanges + membranes
+  cambrées festonnées, queue sinueuse avec aileron).
+- **3 archétypes distincts** : `western_drake` (quadrupède royal, 30 os, 33 852 tris),
+  `wyvern_predator` (wyverne élancée à couronne cristalline, 26 os, 28 840 tris),
+  `night_stalker` (félin nocturne aux plaques auriculaires et doubles ailerons caudaux,
+  30 os, 33 740 tris).
+- **Armature + 7 animations NLA** exportées nativement en `.glb` (`Idle`, `Perch`, `Fly`,
+  `Spawn`, `Alert`, `Roar` à mâchoire ouverte 42°, `FlyAway`) + rendu de portraits WebP
+  transparents par palette (`render_portrait_for_palette`).
+- **CLI** : nouvelle commande `export-glb <archetype> <out.glb>` dans `pipeline/run.py`.
+- Exécuté localement via `bpy 5.3.1` (env conda `bpy313`) et synchronisé vers
+  `dragon-overlay/public/models/*.glb` + 14 portraits Codex.
+
 ## BOUCLE 31 (2026-07-24) — FINITION MODELE (soudure + flancs + ailes) — LIVREE
 
 Demande « finition », perimetre arrete avec l'utilisateur : MODELE d'abord (clips = b32).
