@@ -7,6 +7,15 @@ part ~4 s, silh ~15 s) — wheel bpy pip impossible (ARM64/Py3.14) ; conteneur
 Linux = `bootstrap.sh` puis `python3 pipeline/run.py` comme avant. Python local (hors
 bpy) : numpy+PIL dispo, ImageMagick dispo.
 
+## BOUCLE 37 (2026-12-20) — SCULPTEUR v9 (6 ARCHÉTYPES : `armored_behemoth` & `aquatic_leviathan` + 10 ANIMATIONS NLA `Breath`/`Sleep`/`Happy`) — LIVRÉE
+
+Extension de `pipeline/bx/dragon_sculpt.py` pour les Phases 1–4 de `dragon-overlay` :
+- **2 nouveaux archétypes complets (6 au total, 54k–61,7k tris, 30 os)** :
+  - `armored_behemoth` (61 700 tris) : colosse blindé à cornes de bélier recourbées, bouclier frontal et massue caudale hérissée de pointes (`ferrugine`, `bruyerre`, `onyxar`).
+  - `aquatic_leviathan` (56 936 tris) : léviathan marin profilé à grandes crêtes-nageoires, voile dorsal lumineux et nageoire caudale en croissant (`salicorne`, `lueur-des-brumes`).
+- **3 nouvelles animations NLA sur les 6 archétypes (total 10 pistes)** : `Breath` (inspiration + souffle élémentaire projeté), `Sleep` (veille calme repliée pour Mode Focus), `Happy` (sauts et battements d'ailes joyeux pour caresses).
+- Exporté vers `dragon-overlay/public/models/*.glb` (6 GLB) + 14 portraits Codex WebP régénérés.
+
 ## BOUCLE 36 (2026-12-20) — SCULPTEUR v8 « AAA CREATURE ARTIST » (VERTEX AO/SSS `COLOR_0`, ARMURE SÉPARÉE `Body_Armor`, TÊTES +16 %, AILES SOUDÉES RASOIR) — LIVRÉE
 
 Gros focus qualité créature sur `pipeline/bx/dragon_sculpt.py` (54k–61.7k tris, 30 os, 7 actions NLA) :

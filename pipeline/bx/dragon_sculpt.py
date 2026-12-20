@@ -147,6 +147,46 @@ ARCHETYPES: Dict[str, ArchetypeConfig] = {
         eye_rgb=(0.24, 0.88, 1.0),
         emissive_rgb=(0.96, 0.66, 0.14),
     ),
+    "armored_behemoth": ArchetypeConfig(
+        name="armored_behemoth",
+        quadruped=True,
+        stance="behemoth",
+        horn_style="ram",
+        tail_fin="mace",
+        cheek_frills=True,
+        shoulder_armor=True,
+        glow_belly=False,
+        dorsal_sail=False,
+        wing_scale=1.02,
+        eye_scale=0.98,
+        hide_rgb=(0.26, 0.14, 0.08),
+        armor_rgb=(0.14, 0.12, 0.11),
+        belly_rgb=(0.48, 0.26, 0.12),
+        membrane_rgb=(0.30, 0.15, 0.09),
+        horn_rgb=(0.22, 0.20, 0.18),
+        eye_rgb=(1.0, 0.56, 0.14),
+        emissive_rgb=(0.90, 0.38, 0.08),
+    ),
+    "aquatic_leviathan": ArchetypeConfig(
+        name="aquatic_leviathan",
+        quadruped=True,
+        stance="regal",
+        horn_style="fin",
+        tail_fin="mermaid",
+        cheek_frills=True,
+        shoulder_armor=False,
+        glow_belly=False,
+        dorsal_sail=True,
+        wing_scale=1.14,
+        eye_scale=1.12,
+        hide_rgb=(0.08, 0.34, 0.38),
+        armor_rgb=(0.05, 0.24, 0.28),
+        belly_rgb=(0.42, 0.78, 0.72),
+        membrane_rgb=(0.24, 0.74, 0.70),
+        horn_rgb=(0.84, 0.80, 0.68),
+        eye_rgb=(0.28, 1.0, 0.90),
+        emissive_rgb=(0.18, 0.92, 0.84),
+    ),
 }
 
 
@@ -919,6 +959,22 @@ def _pose_landmarks(cfg: ArchetypeConfig) -> Dict[str, object]:
             Vector((2.04, 2.74, 0.70)),
             Vector((2.68, 2.00, 1.48)),
         ]
+    elif st == "behemoth":
+        # Béhémoth Blindé : colosse forteresse au poitrail énorme, cou trapu de taureau, appui ultra-large !
+        chest = Vector((0.0, -0.76, 1.60))
+        pelvis = Vector((0.0, 0.96, 1.24))
+        neck_mid = Vector((0.0, -1.14, 2.16))
+        head = Vector((0.0, -1.34, 2.66))
+        fore_shld_x, fore_paw_y = 0.88, -1.10
+        hind_hip_x, hind_paw_y = 0.70, 0.88
+        cw, cd = 0.82, 0.76
+        tail_pts = [
+            pelvis,
+            Vector((0.26, 1.80, 0.82)),
+            Vector((0.88, 2.46, 0.44)),
+            Vector((1.66, 2.50, 0.48)),
+            Vector((2.24, 1.96, 0.84)),
+        ]
     else:
         # Western Drake (Colosse Impérial Volcanique) : poitrail géant, épaules de titan, port royal
         chest = Vector((0.0, -0.72, 1.68))
@@ -977,7 +1033,7 @@ def _build_sculpted_body_and_limbs(
     spine_ctrl = list(reversed(tail_ctrl)) + [waist, chest, neck_mid, head]
     spine_pts = _catmull_rom(spine_ctrl, 44)
 
-    is_heavy = cfg.stance == "heroic"
+    is_heavy = cfg.stance in ("heroic", "behemoth")
     is_prowl = cfg.stance == "prowl"
 
     # --- Cage thoracique sculptée + dorsaux + trapèzes + taille athlétique cintrée ---
@@ -1481,6 +1537,45 @@ def _build_head_sculpt(
                 ],
                 r_base=0.028 * sc, r_tip=0.006, samples=14, n_seg=6, ribbed=False, root_flare=1.0,
             )
+        elif cfg.horn_style == "ram":
+            # Béhémoth Blindé : massives cornes de bélier annelées recourbées vers l'extérieur puis l'avant !
+            _add_spline_horn(
+                bm_horns,
+                [
+                    head_pos + Vector((0.22 * side * sc, 0.04 * sc, 0.30 * sc)),
+                    head_pos + Vector((0.58 * side * sc, 0.32 * sc, 0.56 * sc)),
+                    head_pos + Vector((0.86 * side * sc, 0.14 * sc, 0.42 * sc)),
+                    head_pos + Vector((0.76 * side * sc, -0.32 * sc, 0.52 * sc)),
+                ],
+                r_base=0.165 * sc, r_tip=0.022, samples=24, n_seg=14, ribbed=True, rib_freq=20.0,
+            )
+            # Crête blindée épaisse en bouclier frontal
+            if side > 0:
+                _add_armor_plate(
+                    bm_horns, head_pos + Vector((0, -0.06 * sc, 0.36 * sc)),
+                    (0.36 * sc, 0.48 * sc, 0.16 * sc), rot_euler=(-0.22, 0, 0), taper_top=0.72, ridge_lift=0.35,
+                )
+        elif cfg.horn_style == "fin":
+            # Léviathan Aquatique : grandes crêtes-nageoires profilées vers l'arrière + rayons osseux !
+            _add_spline_horn(
+                bm_horns,
+                [
+                    head_pos + Vector((0.18 * side * sc, 0.04 * sc, 0.28 * sc)),
+                    head_pos + Vector((0.36 * side * sc, 0.44 * sc, 0.56 * sc)),
+                    head_pos + Vector((0.46 * side * sc, 0.94 * sc, 0.72 * sc)),
+                    head_pos + Vector((0.42 * side * sc, 1.32 * sc, 0.64 * sc)),
+                ],
+                r_base=0.095 * sc, r_tip=0.012, samples=18, n_seg=10, flatten_x=0.35, ribbed=False,
+            )
+            _add_spline_horn(
+                bm_horns,
+                [
+                    head_pos + Vector((0.30 * side * sc, 0.08 * sc, 0.10 * sc)),
+                    head_pos + Vector((0.56 * side * sc, 0.48 * sc, 0.16 * sc)),
+                    head_pos + Vector((0.68 * side * sc, 0.88 * sc, 0.12 * sc)),
+                ],
+                r_base=0.064 * sc, r_tip=0.010, samples=12, n_seg=8, flatten_x=0.35, ribbed=False,
+            )
         else:
             # Night Stalker : grandes oreilles félines plates larges en double-courbe + 2 paires d'oreillettes
             _add_spline_horn(
@@ -1581,9 +1676,9 @@ def _build_armor_and_crest(
 
     belly_ctrl = [
         head + Vector((0, -0.15, -0.17)),
-        neck_mid + Vector((0, -0.35 if cfg.stance == "heroic" else -0.28, -0.02)),
-        chest + Vector((0, -0.64, 0.16)),
-        chest + Vector((0, -0.64, -0.22)),
+        neck_mid + Vector((0, -0.35 if cfg.stance in ("heroic", "behemoth") else -0.28, -0.02)),
+        chest + Vector((0, -0.68 if cfg.stance == "behemoth" else -0.64, 0.16)),
+        chest + Vector((0, -0.68 if cfg.stance == "behemoth" else -0.64, -0.22)),
         chest + Vector((0, -0.40, -cd * 0.78)),
         waist + Vector((0, -0.12, -cd * 0.64)),
         pelvis + Vector((0, 0.12, -cd * 0.56)),
@@ -1591,7 +1686,7 @@ def _build_armor_and_crest(
     n_plates = 22
     belly_pts = _catmull_rom(belly_ctrl, n_plates + 1)
 
-    width_mult = 1.04 if cfg.stance == "heroic" else (0.68 if cfg.stance == "prowl" else 0.74)
+    width_mult = 1.06 if cfg.stance in ("heroic", "behemoth") else (0.68 if cfg.stance == "prowl" else 0.74)
     for i in range(n_plates):
         u = i / (n_plates - 1)
         p0 = belly_pts[i]
@@ -1606,7 +1701,7 @@ def _build_armor_and_crest(
 
         w = (0.11 + 0.25 * math.sin(u * math.pi)) * width_mult
         thick = 0.050 if cfg.glow_belly else 0.028
-        wrap_in = -0.14 if cfg.stance == "heroic" else -0.11
+        wrap_in = -0.14 if cfg.stance in ("heroic", "behemoth") else -0.11
 
         def arc_row(base_p: Vector, t_push: float, crest_boost: float, w_scale: float) -> List[Vector]:
             ww = w * w_scale
@@ -1703,6 +1798,33 @@ def _build_armor_and_crest(
                 tip + t0 * 0.60 + right0 * (0.54 * side) + up0 * 0.16,
                 tip + t0 * 0.04 + right0 * (0.38 * side) + up0 * 0.10,
                 tip - t0 * 0.48 + right0 * (0.03 * side) + up0 * 0.06,
+            ]
+        elif cfg.tail_fin == "mace":
+            # Béhémoth Blindé : lourde massue caudale blindée hérissée de pointes !
+            if side > 0:
+                _add_ellipsoid(bm_spines, tip + t0 * 0.14, (0.30, 0.34, 0.26))
+                for ang_deg in (-65, 0, 65, 130, -130):
+                    ar = math.radians(ang_deg)
+                    s_dir = (right0 * math.sin(ar) + up0 * math.cos(ar) - t0 * 0.35).normalized()
+                    _add_blade_fin(
+                        bm_spines,
+                        tip + t0 * 0.12 + s_dir * 0.18,
+                        tip + t0 * 0.12 + s_dir * 0.58,
+                        -t0, base_width=0.18, thickness=0.045,
+                    )
+            pts = [
+                tip + t0 * 0.44 + right0 * (0.04 * side),
+                tip + t0 * 0.18 + right0 * (0.30 * side),
+                tip - t0 * 0.18 + right0 * (0.16 * side),
+                tip + t0 * 0.06 + right0 * (0.04 * side),
+            ]
+        elif cfg.tail_fin == "mermaid":
+            # Léviathan Aquatique : large nageoire caudale en croissant fluide
+            pts = [
+                tip + t0 * 1.12 + right0 * (0.02 * side),
+                tip + t0 * 0.62 + right0 * (0.68 * side) + up0 * 0.10,
+                tip - t0 * 0.18 + right0 * (0.76 * side) + up0 * 0.06,
+                tip - t0 * 0.36 + right0 * (0.06 * side) + up0 * 0.02,
             ]
         else:
             pts = [
@@ -2138,6 +2260,65 @@ def _build_animations(arm_obj: bpy.types.Object) -> None:
         set_rot(bones, "Chest", rx=0.12 - 0.10 * stroke)
         set_wing_sym(bones, sh_x=0.16 + 0.60 * stroke, sh_z=-0.10, el_x=-0.10 + 0.40 * math.sin(w - 0.6), wr_x=0.34 * math.sin(w - 1.2), tip_x=0.28 * math.sin(w - 1.5))
 
+    def pose_breath(bones, t: float) -> None:
+        # Souffle élémentaire : inspiration profonde puis projection du cou vers l'avant, gueule grande ouverte + ailes déployées !
+        if t < 0.24:
+            # Inspiration (recul poitrail + cou)
+            k = math.sin((t / 0.24) * math.pi * 0.5)
+            set_rot(bones, "Chest", rx=-0.16 * k)
+            set_rot(bones, "Neck1", rx=-0.22 * k)
+            set_rot(bones, "Head", rx=-0.10 * k)
+            set_rot(bones, "Jaw", rx=0.18 * k)
+            set_wing_sym(bones, sh_x=-0.18 * k, sh_z=0.18 * k, el_x=-0.12 * k, wr_x=-0.08 * k, tip_x=-0.06 * k)
+        elif t < 0.80:
+            # Souffle intense vers l'avant
+            u = (t - 0.24) / 0.56
+            amp = math.sin(min(1.0, u * 4.0) * math.pi * 0.5)
+            vib = 0.03 * math.sin(t * math.pi * 24.0) * amp
+            set_rot(bones, "Chest", rx=0.14 * amp)
+            set_rot(bones, "Neck1", rx=0.22 * amp + vib)
+            set_rot(bones, "Neck2", rx=0.14 * amp)
+            set_rot(bones, "Head", rx=-0.26 * amp + vib * 1.4, rz=0.10 * math.sin(u * math.pi * 2.0))
+            set_rot(bones, "Jaw", rx=0.84 * amp + abs(vib))
+            set_wing_sym(bones, sh_x=0.34 * amp, sh_z=-0.28 * amp, el_x=0.22 * amp, wr_x=0.18 * amp, tip_x=0.16 * amp + vib)
+        else:
+            k = math.cos(((t - 0.80) / 0.20) * math.pi * 0.5)
+            set_rot(bones, "Chest", rx=0.14 * k)
+            set_rot(bones, "Neck1", rx=0.22 * k)
+            set_rot(bones, "Head", rx=-0.26 * k)
+            set_rot(bones, "Jaw", rx=0.84 * k)
+            set_wing_sym(bones, sh_x=0.34 * k, sh_z=-0.28 * k, el_x=0.22 * k, wr_x=0.18 * k, tip_x=0.16 * k)
+
+    def pose_sleep(bones, t: float) -> None:
+        # Mode Gardien Focus / Veille calme : posé bas, ailes repliées, tête baissée, respiration lente
+        w = 2 * math.pi * t
+        br = math.sin(w)
+        bones["Root"].location = Vector((0, 0, -0.34 + 0.02 * br))
+        set_rot(bones, "Chest", rx=0.18 + 0.03 * br)
+        set_rot(bones, "Neck1", rx=0.36 + 0.03 * br)
+        set_rot(bones, "Neck2", rx=0.34)
+        set_rot(bones, "Head", rx=0.22 + 0.02 * br, rz=0.22)
+        set_wing_sym(bones, sh_x=-0.38 + 0.02 * br, sh_z=0.38, el_x=-0.36, wr_x=-0.24, tip_x=-0.12)
+        for tag in ("L", "R"):
+            set_rot(bones, f"ForeShld.{tag}", rx=-0.32)
+            set_rot(bones, f"ForeElbow.{tag}", rx=0.45)
+            set_rot(bones, f"HindHip.{tag}", rx=-0.28)
+        for k in range(1, 5):
+            set_rot(bones, f"Tail{k}", rx=-0.06, rz=0.22)
+
+    def pose_happy(bones, t: float) -> None:
+        # Joie (caresse / friandise) : petits sauts joyeux, battements d'ailes rapides et queue qui remue !
+        w = 2 * math.pi * t
+        hop = abs(math.sin(w * 2.0))
+        bones["Root"].location = Vector((0, 0, 0.22 * hop))
+        set_rot(bones, "Chest", rx=-0.10 * hop)
+        set_rot(bones, "Neck1", rx=-0.08 * hop, rz=0.14 * math.sin(w * 2.0))
+        set_rot(bones, "Head", rx=-0.06 * hop, ry=0.18 * math.sin(w * 2.0), rz=0.18 * math.sin(w * 2.0))
+        set_rot(bones, "Jaw", rx=0.26 * hop)
+        set_wing_sym(bones, sh_x=0.32 * math.sin(w * 3.0), sh_z=-0.10, el_x=0.20 * math.sin(w * 3.0 - 0.4), wr_x=0.16 * math.sin(w * 3.0 - 0.8), tip_x=0.14 * math.sin(w * 3.0 - 1.1))
+        for k in range(1, 5):
+            set_rot(bones, f"Tail{k}", rx=0.06 * hop, rz=0.28 * math.sin(w * 3.0 - k * 0.5))
+
     record_action("Idle", 48, pose_idle)
     record_action("Perch", 48, pose_perch)
     record_action("Fly", 32, pose_fly)
@@ -2145,6 +2326,9 @@ def _build_animations(arm_obj: bpy.types.Object) -> None:
     record_action("Alert", 28, pose_alert)
     record_action("Roar", 42, pose_roar)
     record_action("FlyAway", 36, pose_fly_away)
+    record_action("Breath", 48, pose_breath)
+    record_action("Sleep", 48, pose_sleep)
+    record_action("Happy", 36, pose_happy)
 
     bpy.ops.object.mode_set(mode="OBJECT")
     arm_obj.select_set(False)
