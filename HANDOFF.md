@@ -7,6 +7,15 @@ part ~4 s, silh ~15 s) — wheel bpy pip impossible (ARM64/Py3.14) ; conteneur
 Linux = `bootstrap.sh` puis `python3 pipeline/run.py` comme avant. Python local (hors
 bpy) : numpy+PIL dispo, ImageMagick dispo.
 
+## BOUCLE 35 (2026-12-20) — SCULPTEUR v6 « MASTER DRAGON SCULPT / ZBRUSH VOXEL REMESH » (4 ARCHÉTYPES HÉROÏQUES) — LIVRÉE
+
+Refonte sculpturale radicale de `pipeline/bx/dragon_sculpt.py` (abandon total des lofts tubulaires flottants v1/v2) :
+- **Pose héroïque plantée au sol (`z = 0`) + blockout musculaire fusionné par `Voxel Remesh` (`0.038`) + `Smooth`** : cage thoracique haute, pectoraux, deltoïdes, avant-bras musclés, cuisses digitigrades, grosses pattes à 4 orteils griffus ancrées au sol et épaulières/brassards d'obsidienne facettés.
+- **Tête de prédateur ciselée** : crâne octogonal lofté haut, arcades sourcilières en V encadrant des yeux lumineux en amande avec pupilles fendues verticales, mâchoire fermée au repos (et gueule grande ouverte face caméra en `Roar`), cornes en lyre / bois de cerf / oreilles félines générées par **transport parallèle (repères de Bishop)** sans aucune torsion aux pointes, lames de joues balayées en éventail.
+- **Plastron ventral en chevrons V-galbés continus** : 22 plaques imbriquées s'enroulant proprement dans le cou/poitrail sans trou ni arête carrée (magma volcanique sur `western_drake`, or antique sur `storm_serpent`, écailles intégrées sur `wyvern_predator` & `night_stalker`).
+- **Ailes cathédrale & furtives propres** : 4 phalanges monotones sans croisement, festonnage borné, skinning unifié (`wing_bones + Chest`).
+- **4 archétypes exportés (41k–46k tris, 30 os, 7 actions NLA)** vers `dragon-overlay/public/models/*.glb` + 14 portraits Cycles AgX dénoisés WebP régénérés et validés visuellement en WebGL Three.js (`0` erreur console).
+
 ## BOUCLE 34 (2026-12-20) — SCULPTEUR v2 (4 ARCHÉTYPES, PUPILLES FENDUES, UV ANATOMIQUES, AILES 5 PHALANGES) — LIVRÉE
 
 Refonte majeure de `pipeline/bx/dragon_sculpt.py` :
