@@ -7,6 +7,15 @@ part ~4 s, silh ~15 s) — wheel bpy pip impossible (ARM64/Py3.14) ; conteneur
 Linux = `bootstrap.sh` puis `python3 pipeline/run.py` comme avant. Python local (hors
 bpy) : numpy+PIL dispo, ImageMagick dispo.
 
+## BOUCLE 36 (2026-12-20) — SCULPTEUR v8 « AAA CREATURE ARTIST » (VERTEX AO/SSS `COLOR_0`, ARMURE SÉPARÉE `Body_Armor`, TÊTES +16 %, AILES SOUDÉES RASOIR) — LIVRÉE
+
+Gros focus qualité créature sur `pipeline/bx/dragon_sculpt.py` (54k–61.7k tris, 30 os, 7 actions NLA) :
+- **Occlusion Ambiante géométrique & dégradés anatomiques peints dans `Col` (`COLOR_0` glTF 2.0 + Cycles)** : courbure laplacienne multi-passes (creux musculaires, orbites, anneaux de cornes, rainures d'armure), cœur incandescent du plastron ventral → bords carbonisés, et translucidité SSS des membranes d'ailes (bordures cuir sombre → centre lumineux).
+- **Armure dédiée `Body_Armor`** séparée du Voxel Remesh : épaulières galbées, brassards d'avant-bras allongés épousant le bras, plaques de cuisse et anneaux dorsaux de queue (bords nets non fondus).
+- **Têtes héroïques +16 % ultra-détaillées** : doubles cornes impériales à anneaux organiques asymétriques, cornes supra-orbitales, crête nasale, barbiches mentonnières, lames de joues solidement enracinées, contour orbital sombre derrière les yeux (fort contraste sur Givre/Foudre), moustaches célestes sur `storm_serpent`.
+- **Ailes chiroptères propres** : propatagium tendu devant le bras, double griffe de pouce (alula), phalanges à nœuds articulaires, soudure `remove_doubles` + grille haute résolution sans subsurf → pointes gothiques rasoir sans aucun pli résiduel.
+- Exporté vers `dragon-overlay/public/models/*.glb` + 14 portraits WebP Cycles AgX régénérés + validé en direct dans Three.js `MeshPhysicalMaterial` + Normal Map tangente mipmappée.
+
 ## BOUCLE 35 (2026-12-20) — SCULPTEUR v6 « MASTER DRAGON SCULPT / ZBRUSH VOXEL REMESH » (4 ARCHÉTYPES HÉROÏQUES) — LIVRÉE
 
 Refonte sculpturale radicale de `pipeline/bx/dragon_sculpt.py` (abandon total des lofts tubulaires flottants v1/v2) :
