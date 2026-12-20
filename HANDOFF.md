@@ -7,6 +7,14 @@ part ~4 s, silh ~15 s) — wheel bpy pip impossible (ARM64/Py3.14) ; conteneur
 Linux = `bootstrap.sh` puis `python3 pipeline/run.py` comme avant. Python local (hors
 bpy) : numpy+PIL dispo, ImageMagick dispo.
 
+## BOUCLE 34 (2026-12-20) — SCULPTEUR v2 (4 ARCHÉTYPES, PUPILLES FENDUES, UV ANATOMIQUES, AILES 5 PHALANGES) — LIVRÉE
+
+Refonte majeure de `pipeline/bx/dragon_sculpt.py` :
+- **4ᵉ archétype `storm_serpent`** (44 820 tris, 30 os : Dragon Céleste/Foudre à bois ramifiés, voile dorsal translucide, panache caudal en éventail).
+- **UV anatomiques explicites** générées dans BMesh (`_loft_rings`, membranes d'ailes, voile) → débloque les normal/bump/emissive maps d'écailles et nervures dans Three.js.
+- **Détails sculptés** : pupilles verticales fendues noires (`Head_Pupils`), double rangée d'ostéodermes dorsaux, crête nasale, épines de barbe sous la mâchoire, éperons de coude/jarret, ailes à 5 phalanges courbes avec plis radiaux 3D, micro-écailles Voronoi Cycles pour les portraits.
+- Exporté vers `dragon-overlay/public/models/{western_drake,wyvern_predator,night_stalker,storm_serpent}.glb` + 14 portraits Cycles WebP régénérés.
+
 ## BOUCLE 33 (2026-12-20) — SCULPTEUR RIGGÉ & EXPORT GLB TEMPS RÉEL (3 ARCHÉTYPES) — LIVRÉE
 
 Refonte pour le jeu aval (`dragon-overlay`, passé en rendu 3D temps réel Three.js) :
